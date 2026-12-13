@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class Skate3App : public rex::app::TitleApp {
  public:
   Skate3App() : TitleApp("skate3", kPPCImageConfig) {
-    skate3::PreferSynchronousShaderCompilation();
+    // SKATE3_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("SKATE3_BACKGROUND_SHADERS");
+    skate3::ConfigureShaders(background ? *background == '1' : skate3::kBackgroundByDefault);
   }
 
  protected:

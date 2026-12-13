@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -30,7 +31,7 @@ std::vector<std::string> g_shader_store_seeding;
 class Skate3App final : public rex::app::TitleApp {
  public:
   Skate3App() : TitleApp("skate3", kPPCImageConfig) {
-    skate3::PreferSynchronousShaderCompilation();
+    skate3::ConfigureShaders(background_shaders::Enabled(skate3::kBackgroundByDefault));
   }
 
  protected:
